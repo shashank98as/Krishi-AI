@@ -31,7 +31,15 @@ const DiagnoseLeafOutputSchema = z.object({
 export type DiagnoseLeafOutput = z.infer<typeof DiagnoseLeafOutputSchema>;
 
 export async function diagnoseLeaf(input: DiagnoseLeafInput): Promise<DiagnoseLeafOutput> {
-  return diagnoseLeafFlow(input);
+  // TEMPORARY: AI disabled — return a placeholder so the UI doesn't crash.
+  return {
+    crop: input.cropType,
+    issue: 'AI diagnosis temporarily disabled.',
+    confidence: 0,
+    severity: 'LOW',
+    cureEnglish: 'AI service is currently offline. Please try again later.',
+    cureHindi: 'AI सेवा अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।',
+  };
 }
 
 const diagnoseLeafPrompt = ai.definePrompt({

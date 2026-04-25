@@ -1,26 +1,27 @@
 'use client';
 
-import React, { useMemo, type ReactNode } from 'react';
-import { FirebaseProvider } from '@/firebase/provider';
-import { initializeFirebase } from '@/firebase';
+import React, { type ReactNode } from 'react';
+import { FirebaseContext } from '@/firebase/provider';
 
 interface FirebaseClientProviderProps {
   children: ReactNode;
 }
 
-export function FirebaseClientProvider({ children }: FirebaseClientProviderProps) {
-  const firebaseServices = useMemo(() => {
-    // Initialize Firebase on the client side, once per component mount.
-    return initializeFirebase();
-  }, []); // Empty dependency array ensures this runs only once on mount
+// TEMPORARY: Firebase disabled — provides a null-safe context so the UI renders without API keys.
+const DISABLED_FIREBASE_STATE = {
+  areServicesAvailable: false,
+  firebaseApp: null,
+  firestore: null,
+  auth: null,
+  user: null,
+  isUserLoading: false,
+  userError: null,
+} as any;
 
+export function FirebaseClientProvider({ children }: FirebaseClientProviderProps) {
   return (
-    <FirebaseProvider
-      firebaseApp={firebaseServices.firebaseApp}
-      auth={firebaseServices.auth}
-      firestore={firebaseServices.firestore}
-    >
+    <FirebaseContext.Provider value={DISABLED_FIREBASE_STATE}>
       {children}
-    </FirebaseProvider>
+    </FirebaseContext.Provider>
   );
 }
