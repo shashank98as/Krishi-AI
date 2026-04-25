@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useUser, useFirestore } from "@/firebase";
 import { useSettings } from "@/context/settings-context";
@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/select";
 import { doc, getDoc } from "firebase/firestore";
 
-export default function LoginPage() {
+function LoginContent() {
   const { 
     user, 
     loginWithGoogle, 
@@ -358,5 +358,13 @@ export default function LoginPage() {
       </section>
       <Footer />
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
   );
 }
